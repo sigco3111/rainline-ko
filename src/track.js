@@ -7,9 +7,9 @@ const RAD = { 6: 150, 5: 95, 4: 62, 3: 42, 2: 27 };
 const ANG = { 6: [14, 32], 5: [24, 46], 4: [34, 66], 3: [45, 84], 2: [65, 105] };
 
 export const STAGES = [
-  { id: 'fog', name: '霧林', sub: '濕柏油，中高速彎', seed: 4127, len: 3300, forest: 0.30, tight: 0.30, dusk: 0, rain: 1.0, fog: 0.0046, autumn: 0.35 },
-  { id: 'moor', name: '荒原脊線', sub: '視野開闊，坡頂連續', seed: 902, len: 4000, forest: -0.22, tight: 0.18, dusk: 0, rain: 0.75, fog: 0.0036, autumn: 0.75 },
-  { id: 'dusk', name: '暮雨', sub: '天色將暗，路窄彎急', seed: 7331, len: 3600, forest: 0.45, tight: 0.55, dusk: 1, rain: 1.35, fog: 0.0062, autumn: 0.5 },
+  { id: 'fog', name: '안개 숲', sub: '젖은 아스팔트, 중·고속 코너', seed: 4127, len: 3300, forest: 0.30, tight: 0.30, dusk: 0, rain: 1.0, fog: 0.0046, autumn: 0.35 },
+  { id: 'moor', name: '황야 능선', sub: '시야가 탁 트이고 고갯마루가 이어짐', seed: 902, len: 4000, forest: -0.22, tight: 0.18, dusk: 0, rain: 0.75, fog: 0.0036, autumn: 0.75 },
+  { id: 'dusk', name: '황혼의 빗길', sub: '해가 저물고 길이 좁으며 코너가 급함', seed: 7331, len: 3600, forest: 0.45, tight: 0.55, dusk: 1, rain: 1.35, fog: 0.0062, autumn: 0.5 },
 ];
 
 export function buildTrack(st) {

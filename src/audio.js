@@ -31,8 +31,8 @@ export function createAudio() {
     if (Math.sign(wiperVel) !== wv) { wv = Math.sign(wiperVel); S.shot(260, .09, .10); } if (c.hit > .8) S.shot(420, .4, clamp(c.hit / 9, .15, .9)); if (c.land > 1.2) S.shot(190, .22, clamp(c.land / 7, .1, .6));
   };
   S.mute = m => { muted = m; if (master) master.gain.value = m ? 0 : .8; }; S.pause = p => { if (ac) p ? ac.suspend() : ac.resume(); };
-  // 語音路書（瀏覽器內建語音，沒有中文語音時就只顯示圖示）
-  let voice = null; const pick = () => { if (!window.speechSynthesis) return; const v = speechSynthesis.getVoices(); voice = v.find(x => /zh[-_]TW/i.test(x.lang)) || v.find(x => /^zh/i.test(x.lang)) || null; }; pick(); if (window.speechSynthesis) speechSynthesis.onvoiceschanged = pick;
-  S.voiceOn = true; S.say = t => { if (!S.voiceOn || muted || !voice) return; const u = new SpeechSynthesisUtterance(t); u.voice = voice; u.lang = voice.lang; u.rate = 1.45; u.volume = 1; if (speechSynthesis.pending) speechSynthesis.cancel(); speechSynthesis.speak(u); }; S.hush = () => window.speechSynthesis && speechSynthesis.cancel();
+  // 語音路書（瀏覽器內建語音，한국어 음성이 없으면 화면 안내만 표시）
+  let voice = null; const pick = () => { if (!window.speechSynthesis) return; const v = speechSynthesis.getVoices(); voice = v.find(x => /^ko[-_]KR$/i.test(x.lang)) || v.find(x => /^ko(?:[-_]|$)/i.test(x.lang)) || null; }; pick(); if (window.speechSynthesis) speechSynthesis.onvoiceschanged = pick;
+  S.voiceOn = true; S.say = t => { if (!S.voiceOn || muted || !voice) return; const u = new SpeechSynthesisUtterance(t); u.voice = voice; u.lang = voice.lang; u.rate = 1.2; u.volume = 1; if (speechSynthesis.pending) speechSynthesis.cancel(); speechSynthesis.speak(u); }; S.hush = () => window.speechSynthesis && speechSynthesis.cancel();
   return S;
 }
