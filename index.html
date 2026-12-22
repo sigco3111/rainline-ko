@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="zh-Hant">
+<html lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>雨線 Rainline</title>
+<title>레인라인 | Rainline</title>
 <style>
-:root{--ink:#0b1013;--fog:#e4eaea;--dim:#a3b0b3;--amber:#f0ae1f;--red:#d2402a;--line:rgba(228,234,234,.2);--f:"Bahnschrift","DIN Alternate","Roboto Condensed","Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+:root{--ink:#0b1013;--fog:#e4eaea;--dim:#a3b0b3;--amber:#f0ae1f;--red:#d2402a;--line:rgba(228,234,234,.2);--f:"Bahnschrift","DIN Alternate","Roboto Condensed","Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif}
 *{box-sizing:border-box;margin:0}html,body{height:100%;background:var(--ink);overflow:hidden;color:var(--fog);font-family:var(--f);-webkit-user-select:none;user-select:none;touch-action:none}
 canvas#c{position:fixed;inset:0;width:100%;height:100%;display:block}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}button:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
@@ -38,19 +38,20 @@ table{width:100%;border-collapse:collapse;margin-bottom:24px;font-size:19px;font
 @media(max-height:560px){h1{font-size:40px}.stage{padding-top:6px;padding-bottom:6px}.stage svg{height:36px}#stages{margin:10px 0}.n{width:78px}.n svg{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<style id="ko-font">@font-face{font-family:"Noto Sans KR";src:url("./rainline-ko.woff") format("woff");font-weight:400 700;font-display:swap}</style>
 <script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
 </head>
 <body>
 <canvas id="c"></canvas>
-<div id="load"><b>雨線</b><span id="lt">正在鋪設賽道</span></div>
+<div id="load"><b>레인라인</b><span id="lt">코스를 준비하는 중</span></div>
 <section id="menu" hidden>
-  <h1>雨線<small>雨中林道拉力計時賽</small></h1>
-  <div><div id="stages"></div><div class="row"><button class="go" id="go">開始</button><button class="sec" id="film">車內鏡頭</button><button class="sec" id="qual"></button><button class="sec" id="snd"></button></div></div>
-  <div class="foot k"><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>駕駛</span><span><kbd>空白鍵</kbd>手煞車</span><span><kbd>C</kbd>視角</span><span><kbd>R</kbd>回到路上</span><span><kbd>B</kbd>畫面拆解</span></div>
+  <h1>레인라인<small>빗속 숲길 랠리 타임 트라이얼</small></h1>
+  <div><div id="stages"></div><div class="row"><button class="go" id="go">시작</button><button class="sec" id="film">차내 시점 감상</button><button class="sec" id="qual"></button><button class="sec" id="snd"></button></div></div>
+  <div class="foot k"><span><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd>운전</span><span><kbd>스페이스</kbd>핸드브레이크</span><span><kbd>C</kbd>시점</span><span><kbd>R</kbd>코스 복귀</span><span><kbd>B</kbd>렌더링 보기</span></div>
 </section>
 <div id="hud" hidden><div id="note"></div><div id="big"></div><div id="msg" hidden></div><div id="prog"></div><div id="time"><div id="delta"></div><b id="clk">0:00.0</b><div id="best"></div></div></div>
-<button id="pbtn">暫停</button>
-<div id="touch"><button data-t="l" style="left:2vw">左</button><button data-t="r" style="left:19vw">右</button><button data-t="brake" style="right:19vw">煞車</button><button data-t="gas" style="right:2vw">油門</button><button data-t="hand" style="right:2vw;bottom:25vh;height:13vh">手煞</button></div>
+<button id="pbtn">일시 정지</button>
+<div id="touch"><button data-t="l" style="left:2vw">왼쪽</button><button data-t="r" style="left:19vw">오른쪽</button><button data-t="brake" style="right:19vw">브레이크</button><button data-t="gas" style="right:2vw">가속</button><button data-t="hand" style="right:2vw;bottom:25vh;height:13vh">핸드</button></div>
 <div id="panel" hidden><div class="in"></div></div>
 <script type="module" src="./src/main.js"></script>
 </body>
