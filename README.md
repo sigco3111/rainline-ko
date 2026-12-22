@@ -2,7 +2,7 @@
 
 **빗속 숲길의 기록을 단축하는 3D 랠리 타임 트라이얼.** 세 코스에서 달리고, 구간 기록을 비교하며, 금·은·동메달에 도전하세요.
 
-[원작 저장소](https://github.com/ammosu/rainline) · [원작 플레이 (번체 중국어)](https://ammosu.github.io/rainline/) · [원문 README](README.en.md) · [MIT 라이선스](LICENSE)
+[한국어판 플레이](https://sigco3111.github.io/rainline-ko/) · [원작 저장소](https://github.com/ammosu/rainline) · [원작 플레이 (번체 중국어)](https://ammosu.github.io/rainline/) · [원문 README](README.en.md) · [MIT 라이선스](LICENSE)
 
 ## 플레이 화면
 
@@ -59,6 +59,10 @@ npm run build   # dist/index.html
 | `tools/build.mjs` | Rollup과 Terser로 단일 HTML 만들기 |
 
 시뮬레이션만 실행하려면 `node tools/pace.mjs 0` (자동 주행)과 `node tools/handling.mjs 0` (키보드 조작 모델)을 사용할 수 있습니다. 마지막 인자는 코스 번호 `0`–`2`입니다.
+
+## 확인한 범위
+
+한국어판 공개 URL에서 3D 메뉴·코스 목록·시작과 일시 정지까지 확인했습니다. 실물 게임패드, 실제 휴대전화, 한국어 음성의 실청취는 별도로 확인하지 않았습니다.
 
 ## 원작 및 라이선스
 
